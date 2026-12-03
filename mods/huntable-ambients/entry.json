@@ -1,0 +1,49 @@
+{
+  "id": "huntable-ambients",
+  "name": "Huntable Animals",
+  "author": "SchleimTime, DinoHunter213",
+  "owner": "SchleimTime119",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "This mod allows you to hunt the ambients.",
+  "description": "This is a mod for Carnivores: Dinosaur Hunter and Carnivores: Ice Age that allows you to hunt the all the ambients, besides the Brachiosaurus. DinoHunter213 helped me make this mod possible.",
+  "tags": [
+    "gameplay"
+  ],
+  "license": "CC-BY-4.0",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 1280,
+      "height": 591
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-03",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-03",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Seven animals as hunt species, in one mod for both games. Dinosaur Hunter: Moschops, Dimetrodon, Gallimimus, Dimorphodon and Pteranodon. Ice Age: Pig and Archaeopteryx. Licence them in the hunt menu; while one is picked, the hunt's normal ones of that animal leave.",
+      "requires": [],
+      "optional": [],
+      "file": "huntable-ambients.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/huntable-ambients-v1.0/huntable-ambients.zip",
+      "sha256": "4ffc05846f8f25b3b92648cd7ff1c92f05c4bbf37cb0759b415cff925e183804",
+      "size": 800810,
+      "files": 42,
+      "changes": "",
+      "issue": 1
+    }
+  ]
+}
