@@ -229,7 +229,8 @@
     if (known) field.value = v;
   }
 
-  fetch("index.json").then(function (r) { return r.json(); }).then(function (data) {
+  // asked fresh each time: a copy the browser kept (Pages lets it keep one 10 minutes) would hide a mod just added
+  fetch("index.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (data) {
     mods = data.mods.filter(function (m) { return cards[m.id]; });
     mods.forEach(function (m) {
       m.text = [m.name, m.author, m.owner, m.id, m.summary, m.description, m.tags.join(" ")].join(" ").toLowerCase();
