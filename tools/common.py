@@ -47,6 +47,25 @@ def release_tag(mod_id, version):
     return f"{mod_id}-v{version}"
 
 
+def release_marker(tag):
+    """A hidden line in a draft release's notes. GitHub forgets the tag of a draft until the tag exists (the draft shows
+    "untagged-..."), so a draft is found by this line instead."""
+    return f"<!-- carnivores-mods tag={tag} -->"
+
+
+def find_release(releases, tag, file=None, sha256=None):
+    """The release of one mod version: by its tag once published, a draft by its marker line, or (with file and sha256)
+    a draft whose zip is exactly that one, for a draft without the line."""
+    for r in releases:
+        if r["tag_name"] == tag or (r["draft"] and release_marker(tag) in (r.get("body") or "")):
+            return r
+    if file and sha256:
+        for r in releases:
+            if r["draft"] and any(a["name"] == file and a.get("digest") == f"sha256:{sha256}" for a in r["assets"]):
+                return r
+    return None
+
+
 def asset_name(mod_id, version):
     """The zip of one mod version, as a release asset: always <id>.zip (the version's tag keeps its URL unique). The
     same name in every version keeps the mod's id the same in the game when a player updates it. (Change only here:

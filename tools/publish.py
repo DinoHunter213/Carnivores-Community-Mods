@@ -28,12 +28,12 @@ def main(argv=None):
         print("No GITHUB_TOKEN: nothing can be published from here.")
         return 0 if args.dry_run else 1
     gh = common.GitHub(site["repo"], token)
-    releases = {r["tag_name"]: r for r in gh.releases()}
+    releases = gh.releases()
     failed = 0
     for mod_id, entry in common.load_entries().items():
         for version in entry["versions"]:
             tag = common.release_tag(mod_id, version["version"])
-            release = releases.get(tag)
+            release = common.find_release(releases, tag, version["file"], version["sha256"])
             if release is None:
                 print(f"::warning::{tag}: no release with this tag; upload {version['file']} as its asset")
                 continue

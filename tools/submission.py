@@ -581,17 +581,18 @@ def drop_pr(gh, pr, reason):
 
 
 def delete_draft(gh, tag):
-    for release in gh.releases():
-        if release["tag_name"] == tag and release["draft"]:
-            gh.api("DELETE", f"/releases/{release['id']}")
+    release = common.find_release(gh.releases(), tag)
+    if release and release["draft"]:
+        gh.api("DELETE", f"/releases/{release['id']}")
 
 
 def put_draft(gh, tag, title, notes, name, data, base):
     """The zip as the asset of a draft release (replaced when the issue is edited). Published only by publish.py
     after the pull request is merged."""
-    release = next((r for r in gh.releases() if r["tag_name"] == tag), None)
+    release = common.find_release(gh.releases(), tag)
     if release and not release["draft"]:
         raise ValueError(f"release {tag} is already published")
+    notes = f"{notes}\n\n{common.release_marker(tag)}"
     if release:
         gh.api("PATCH", f"/releases/{release['id']}", {"name": title, "body": notes})
         for asset in release.get("assets", []):
