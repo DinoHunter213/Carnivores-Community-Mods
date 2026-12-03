@@ -1,0 +1,53 @@
+# Builds the site (tools/build_site.py) and deploys it to GitHub Pages: on a push to main (a change to mods/ waits
+# for Publish to finish, so new versions are out before they are listed), daily for the download counts, and by hand.
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["mods/**"]
+  workflow_run:
+    workflows: [Publish]
+    types: [completed]
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build the site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # read-only: release download counts
+        run: python tools/build_site.py --out _site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

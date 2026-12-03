@@ -1,0 +1,3 @@
+# Pillow decodes and saves the screenshots again (tools/submission.py). Nothing else is needed: the tools use the
+# standard library.
+Pillow>=11.0,<13

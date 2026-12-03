@@ -1,0 +1,88 @@
+# The page edit form. The field labels are read by tools/submission.py (EDIT_FORM): change them together. The tag and
+# license options must match site.json.
+name: Edit my mod page
+description: Change the description, screenshots, tags, license or links of your mod's page (no new version).
+title: "Page: "
+labels: ["page-edit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only the mod's owner (or a maintainer) can edit its page. Fill in only what should change: empty fields keep what the page has. To remove the summary, video or homepage, write `none` in its field. For a new version of the mod, use the **Submit a mod** form instead.
+  - type: input
+    id: modid
+    attributes:
+      label: Mod id
+      description: "The id is in the address of the mod's page: .../mods/<id>/"
+      placeholder: my_mod
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: "The new text of the page (Markdown: paragraphs, lists, **bold**, *italic*, links). `none`: back to mod.json's description."
+    validations:
+      required: false
+  - type: input
+    id: summary
+    attributes:
+      label: Short summary
+      description: One line for the mod's card, under 160 characters.
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: "New screenshots replace all the old ones (PNG or JPG, up to 8). The first one is the card's picture."
+      placeholder: Drag pictures here
+    validations:
+      required: false
+  - type: dropdown
+    id: tags
+    attributes:
+      label: Tags
+      description: The new tags (they replace the old ones).
+      multiple: true
+      options:
+        - Creatures
+        - Weapons
+        - Equipment
+        - Maps
+        - Gameplay
+        - Game modes
+        - HUD and menus
+        - Graphics and shaders
+        - Sounds and music
+        - Weather
+        - Library for other mods
+        - Tools for modders
+    validations:
+      required: false
+  - type: dropdown
+    id: license
+    attributes:
+      label: License
+      description: A new license (it applies to the versions from now on; say so in the description if older ones keep theirs).
+      options:
+        - CC0
+        - CC BY 4.0
+        - MIT
+        - "Other: see description"
+    validations:
+      required: false
+  - type: input
+    id: video
+    attributes:
+      label: Video
+      placeholder: https://
+    validations:
+      required: false
+  - type: input
+    id: homepage
+    attributes:
+      label: Homepage
+      placeholder: https://
+    validations:
+      required: false

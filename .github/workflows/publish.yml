@@ -1,0 +1,32 @@
+# Publishes the draft release of every approved mod version (an entry on main whose release is still a draft),
+# after checking that the draft's zip is byte for byte the one the entry names (sha256).
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths: ["mods/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write        # publish releases
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Publish the approved drafts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/publish.py

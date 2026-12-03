@@ -1,0 +1,48 @@
+{
+  "id": "creature_labels",
+  "name": "Creature Labels",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "hud"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-03",
+  "versions": [
+    {
+      "version": "2.0",
+      "date": "2026-12-03",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Names, distances and health bars over nearby creatures, and which of them are alert, hunting you or fleeing.",
+      "requires": [],
+      "optional": [],
+      "file": "creature_labels.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/creature_labels-v2.0/creature_labels.zip",
+      "sha256": "87a60241762951657da32c563e541eb47d0de335b013a92e6522478d86e4f99c",
+      "size": 1227,
+      "files": 2,
+      "changes": ""
+    }
+  ]
+}

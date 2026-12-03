@@ -1,0 +1,54 @@
+{
+  "title": "Carnivores Community Mods",
+  "tagline": "Mods for Carnivores: Dinosaur Hunter and Carnivores: Ice Age, made with the Mod API.",
+  "repo": "DinoHunter213/Carnivores-Community-Mods",
+  "base_url": "https://dinohunter213.github.io/Carnivores-Community-Mods/",
+  "featured": "extra_dinos",
+  "docs_url": "https://dinohunter213.github.io/Carnivores-Modding-API/",
+
+  "games": {
+    "dinohunter": "Dinosaur Hunter",
+    "iceage": "Ice Age"
+  },
+
+  "api_versions": {
+    "1": "2.0.1",
+    "2": "2.1.0",
+    "3": "2.2.0",
+    "4": "2.3.0",
+    "5": "2.4.1"
+  },
+  "game_versions": ["2.0.1", "2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1"],
+
+  "tags": {
+    "creatures": "Creatures",
+    "weapons": "Weapons",
+    "equipment": "Equipment",
+    "maps": "Maps",
+    "gameplay": "Gameplay",
+    "game-modes": "Game modes",
+    "hud": "HUD and menus",
+    "graphics": "Graphics and shaders",
+    "sounds": "Sounds and music",
+    "weather": "Weather",
+    "library": "Library for other mods",
+    "tools": "Tools for modders"
+  },
+
+  "licenses": {
+    "CC0-1.0": { "label": "CC0", "url": "https://creativecommons.org/publicdomain/zero/1.0/" },
+    "CC-BY-4.0": { "label": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/" },
+    "MIT": { "label": "MIT", "url": "https://opensource.org/license/mit" },
+    "other": { "label": "Other: see description", "url": "" }
+  },
+
+  "giscus": {
+    "repo": "",
+    "repo_id": "",
+    "category": "",
+    "category_id": "",
+    "mapping": "pathname",
+    "theme": "dark",
+    "lang": "en"
+  }
+}

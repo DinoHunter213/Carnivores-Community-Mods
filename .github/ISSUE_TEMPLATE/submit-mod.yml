@@ -1,0 +1,110 @@
+# The submit form. The field labels are read by tools/submission.py (SUBMIT_FORM): change them together. The tag and
+# license options must match site.json ("tags" labels, "licenses" labels).
+name: Submit a mod
+description: Add your mod to Carnivores Community Mods, or a new version of it.
+title: "Mod: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your mod! The site reads its **name, version, author, description, games and api** from the zip's `mod.json`. The mod's folder name is its id. A new version of a mod already here: use this same form with the new zip.
+
+        After you create the issue, the site checks the zip and answers here within a few minutes. To fix something, **edit this issue**: saving it runs the checks again. The rules: [SUBMITTING.md](https://github.com/DinoHunter213/Carnivores-Community-Mods/blob/main/SUBMITTING.md).
+  - type: textarea
+    id: file
+    attributes:
+      label: Mod file
+      description: "Drag the mod's .zip here (up to 25 MB). For a bigger mod, paste a direct https link that downloads the zip (up to 100 MB)."
+      placeholder: Drag the .zip here, or paste https://...
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: "The text of the mod's page (Markdown: paragraphs, lists, **bold**, *italic*, links). Empty: the description from mod.json. For an update, empty keeps the page's text."
+    validations:
+      required: false
+  - type: input
+    id: summary
+    attributes:
+      label: Short summary
+      description: "One line for the mod's card, under 160 characters. Empty: the first sentence of the description."
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: "Drag screenshots from the game here (PNG or JPG, up to 8). The first one is the card's picture. For an update, empty keeps the page's screenshots; new ones replace them all."
+      placeholder: Drag pictures here
+    validations:
+      required: false
+  - type: dropdown
+    id: tags
+    attributes:
+      label: Tags
+      description: What the mod is about (pick one or more).
+      multiple: true
+      options:
+        - Creatures
+        - Weapons
+        - Equipment
+        - Maps
+        - Gameplay
+        - Game modes
+        - HUD and menus
+        - Graphics and shaders
+        - Sounds and music
+        - Weather
+        - Library for other mods
+        - Tools for modders
+    validations:
+      required: false
+  - type: dropdown
+    id: license
+    attributes:
+      label: License
+      description: "What others may do with your mod. CC0: anything. CC BY 4.0: anything, if they credit you. MIT: the usual license for code. Other: say which in the description."
+      options:
+        - CC0
+        - CC BY 4.0
+        - MIT
+        - "Other: see description"
+    validations:
+      required: true
+  - type: input
+    id: video
+    attributes:
+      label: Video
+      description: Optional. A link to a video of the mod (YouTube or similar).
+      placeholder: https://
+    validations:
+      required: false
+  - type: input
+    id: homepage
+    attributes:
+      label: Homepage
+      description: Optional. Where the mod lives otherwise (its GitHub repo, a forum thread ...).
+      placeholder: https://
+    validations:
+      required: false
+  - type: textarea
+    id: changes
+    attributes:
+      label: What changed
+      description: For a new version of a mod already here. Shown in the version list.
+    validations:
+      required: false
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: This is my own work, or I have permission to share everything in it.
+          required: true
+        - label: It contains none of the games' original files (only my own files, or files I changed).
+          required: true
+        - label: I agree that the maintainers may remove it from the site.
+          required: true
