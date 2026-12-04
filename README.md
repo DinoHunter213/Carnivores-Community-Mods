@@ -31,7 +31,7 @@ site.json                   the site's settings (title, games, API versions, tag
    three rules ticked. Name, version, author, games, api and requires come from the zip's `mod.json`; the id is the
    mod's folder name in the zip (else made from its name).
 2. **Checking** (`submission.yml` → `tools/submission.py`). Who uploads is checked first (`site.json`
-   `auto_approve`): GitHub accounts newer than 30 days wait until they are 30 days old, and one person opens at most 5
+   `auto_approve`): GitHub accounts newer than a day wait until they are a day old, and one person opens at most 5
    issues a day (maintainers are not limited). Then the issue's text is parsed, the zip and screenshots are
    downloaded and checked (`tools/validate.py`, below), and the result is a checklist comment on the issue. When
    something fails, the uploader edits the issue, which runs everything again. When everything passes: the zip is
@@ -98,7 +98,7 @@ publish). Without a `luac5.4` installed, the Lua check is skipped with a note.
   content, not only their names; nothing from a submission is ever run (Lua files are only parsed, pictures are
   decoded and saved again, never copied).
 - **Nobody reviews uploads by hand** (`site.json` `auto_approve`). What makes publishing safe is the checks above,
-  which refuse every file they cannot check completely, and who may upload: GitHub accounts older than 30 days, at
+  which refuse every file they cannot check completely, and who may upload: GitHub accounts older than a day, at
   most 5 issues a day each, updates only from a mod's owner. The bot merges only its own pull requests, and only after
   every check passed; it pushes only `submission/*` and `page-edit/*` branches and draft releases, and Publish checks
   each zip against its entry again. Maintainers can still remove any mod.

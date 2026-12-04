@@ -453,6 +453,16 @@ tab, tap <em>Import mod (.zip)</em> and pick it.</li>
                 url=f"{site['base_url']}mods/{mid}/", body_class="has-bar")
 
 
+def account_wait(site):
+    """The FAQ's line about new GitHub accounts (site.json auto_approve min_account_age_days)."""
+    rules = site.get("auto_approve") or {}
+    days = int(rules.get("min_account_age_days") or 0) if rules.get("enabled") else 0
+    if not days:
+        return ""
+    age = "a day" if days == 1 else f"{days} days"
+    return f" GitHub accounts newer than {age} wait until they are {age} old."
+
+
 def submit_page(site):
     submit, edit = issue_form(site, "submit-mod.yml"), issue_form(site, "edit-mod-page.yml")
     rules = f"https://github.com/{site['repo']}/blob/main/SUBMITTING.md"
@@ -461,7 +471,7 @@ def submit_page(site):
         ("Do I need a GitHub account?", "Yes, a free one: the form is a GitHub issue. Players do not need one to "
          "download."),
         ("How long until it is up?", "Minutes: the automatic checks answer in the issue, and a mod that passes every "
-         "check is published right away. GitHub accounts newer than 30 days wait until they are 30 days old."),
+         "check is published right away." + account_wait(site)),
         ("Which files can a mod have?", "Lua scripts, JSON and text, pictures (PNG, JPG, TGA), sounds (WAV), models "
          "(3DN, glTF, Blender), animations (ANI) and CAT files, each checked the way the game reads it. No programs, "
          "no native code, no archives inside the zip, none of the game's own files."),

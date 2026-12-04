@@ -666,10 +666,11 @@ def account_checks(gh, site, login):
         elif now < created + timedelta(days=days):
             ready = created + timedelta(days=days)
             checks.append(Check("fail", "The account is old enough", [
-                f"Uploads here go out without a person looking at them, so GitHub accounts newer than {days} days "
+                f"Uploads here go out without a person looking at them, so GitHub accounts newer than "
+                f"{common.plural(days, 'day')} "
                 f"cannot submit yet. Edit this issue on or after {ready:%Y-%m-%d} (UTC) to run the checks again."]))
         else:
-            checks.append(Check("ok", "The account is old enough", [f"Older than {days} days."]))
+            checks.append(Check("ok", "The account is old enough", [f"Older than {common.plural(days, 'day')}."]))
     limit = int(rules.get("max_submissions_per_day") or 0)
     if limit:
         since = (now - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")

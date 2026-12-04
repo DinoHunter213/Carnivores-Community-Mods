@@ -29,7 +29,7 @@ Carnivores Community Mods lists mods for **Carnivores: Dinosaur Hunter** and **C
 9. **Screenshots** are your own, from the game, and show the mod (PNG or JPG, at least 320 x 180, up to 8).
 10. **A license** from the list: CC0 (anything goes), CC BY 4.0 (anything, with credit), MIT, or another one named in
     the description.
-11. **A GitHub account at least 30 days old**, and at most 5 issues a day: uploads go out without a person looking at
+11. **A GitHub account at least a day old**, and at most 5 issues a day: uploads go out without a person looking at
     them, so throwaway accounts wait.
 
 The maintainers may remove a mod at any time: when its author asks, when a rule is broken, or when it no longer
