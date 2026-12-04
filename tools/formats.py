@@ -35,8 +35,9 @@ def _tokens(text):
 
 
 def _atoi(token):
-    """C's atoi: optional blanks and sign, then digits; anything else stops it (no digits: 0)."""
-    m = re.match(r"\s*([+-]?\d+)", token)
+    """C's atoi: optional blanks and sign, then digits; anything else stops it (no digits: 0). Only C's own blanks and
+    the ASCII digits count (Python's \\s and \\d also take characters like \\xa0, which stop atoi)."""
+    m = re.match(r"[ \t\n\v\f\r]*([+-]?[0-9]+)", token)
     return int(m.group(1)) if m else 0
 
 
