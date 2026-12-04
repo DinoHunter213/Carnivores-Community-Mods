@@ -7,8 +7,8 @@ A free community site for mods of **Carnivores: Dinosaur Hunter** and **Carnivor
 **https://dinohunter213.github.io/Carnivores-Community-Mods/**
 
 Players browse, search and download mods there. Modders submit them with a GitHub issue form; every upload is checked
-automatically and reviewed by a person before it goes on the site. It all runs on GitHub (issues, Actions, releases,
-Pages): no server, nothing to pay.
+automatically, and one that passes every check is published by the site's bot within minutes, with nobody needing to
+be there. It all runs on GitHub (issues, Actions, releases, Pages): no server, nothing to pay.
 
 - **Submitting a mod**: the [submit page](https://dinohunter213.github.io/Carnivores-Community-Mods/submit/) and
   [SUBMITTING.md](SUBMITTING.md) (the rules).
@@ -30,7 +30,9 @@ site.json                   the site's settings (title, games, API versions, tag
    25 MB) or a direct https link to it (up to 100 MB), screenshots dragged in, a description, tags, a license, and
    three rules ticked. Name, version, author, games, api and requires come from the zip's `mod.json`; the id is the
    mod's folder name in the zip (else made from its name).
-2. **Checking** (`submission.yml` → `tools/submission.py`). The issue's text is parsed, the zip and screenshots are
+2. **Checking** (`submission.yml` → `tools/submission.py`). Who uploads is checked first (`site.json`
+   `auto_approve`): GitHub accounts newer than 30 days wait until they are 30 days old, and one person opens at most 5
+   issues a day (maintainers are not limited). Then the issue's text is parsed, the zip and screenshots are
    downloaded and checked (`tools/validate.py`, below), and the result is a checklist comment on the issue. When
    something fails, the uploader edits the issue, which runs everything again. When everything passes: the zip is
    repacked (always `<id>/...`, junk left out, sorted, fixed dates, so the same mod gives the same sha256) and
@@ -38,14 +40,17 @@ site.json                   the site's settings (title, games, API versions, tag
    most, plus a 480 x 270 thumbnail) are pushed to a branch `submission/<id>-<version>`; a **pull request** opens
    (or is updated) with "Closes #issue". A new version of an existing id is taken only from the entry's `owner` or a
    maintainer, and only when its version is newer (compared part by part: 1.10 > 1.9). Older versions stay listed.
-3. **Reviewing.** The pull request is the review screen: the page as it will look, the checks, the files (count,
-   size, Lua files, replaced game files, unusual file types) and, for an update, what changed since the last version.
-   **Merge** = approve. A review comment or "request changes" = ask for changes (the uploader edits the issue; the
-   pull request updates). **Close** = reject.
-4. **Deciding** (`decision.yml` → `tools/decide.py`). Merged: the issue gets the link to the mod's page and is closed.
+3. **Approving.** With `auto_approve` on, the bot merges a pull request whose checks all passed right away, comments
+   the link to the mod's page on the issue, closes it and starts Publish. With it off (or when GitHub refuses the
+   merge because `main` asks for a review) the pull request waits and is the review screen: the page as it will look,
+   the checks, the files and, for an update, what changed since the last version. **Merge** = approve, **Close** =
+   reject.
+4. **Deciding** (`decision.yml` → `tools/decide.py`, after a maintainer merged or closed a pull request). Merged: the
+   issue gets the link to the mod's page and is closed.
    Closed without merging: the draft release is deleted, the issue gets a short "not approved this time" and is
    closed.
-5. **Publishing** (`publish.yml` → `tools/publish.py`, on a push to main that touches `mods/`). Every entry version
+5. **Publishing** (`publish.yml` → `tools/publish.py`, on a push to main that touches `mods/`, or started by the bot
+   after an automatic approval, which then also starts the site's build). Every entry version
    whose release is still a draft is published, after checking that the draft's zip has the sha256 the entry names.
 6. **The site** (`pages.yml` → `tools/build_site.py`, after Publish, on other pushes to main, daily, and by hand).
    It builds `_site/` and deploys it to GitHub Pages; the download counts come from the releases. Only published
@@ -71,9 +76,16 @@ site.json                   the site's settings (title, games, API versions, tag
 - every Lua file parses (`luac5.4 -p`: parsed, never run);
 - **no original game files**: `tools/gamefiles.json` holds the names, sizes and sha256 of the original files of both
   games (no files); a mod file identical to one of them is refused. A file with a game file's name and its own
-  content is fine (that is how mods replace things) and is listed for the reviewer;
-- files of types a mod does not usually hold (anything but Lua, JSON, text, pictures, sounds, glTF and the game's own
-  formats) are allowed but listed for the reviewer;
+  content is fine (that is how mods replace things);
+- **only file types it can check**: Lua, JSON and text (`.txt .md .vsh .fsh`), pictures (`.png .jpg .tga`), sounds
+  (`.wav`), models (`.3dn .glb`, `.gltf` with its `.bin`, `.blend`), animations (`.ani`) and `.cat` files. Anything
+  else is refused, since nobody looks at it before it goes out;
+- **every file the game reads is read the way the game reads it** (`tools/formats.py`): `.cat` files (ids 0 to 63,
+  counts up to 64, every name within the game's 32-byte fields, every slot it counts filled), `.3dn` models (counts
+  within the game's limits, every face on points that exist, the texture name within its field, nothing cut off),
+  `.ani` animations (a sane header, nothing cut off, as many points as their model), `.tga` pictures (the kinds the
+  game reads, at most 8192 pixels a side, no missing pixels), every picture decoded in full, `.wav` chunks inside the
+  file, `.glb` headers that match the file, JSON that parses. Every file of both games passes these checks;
 - the game version a mod needs: from its `api` (`site.json` maps API versions to releases), raised to 2.4.0 when it
   holds glTF models.
 
@@ -85,9 +97,11 @@ publish). Without a `luac5.4` installed, the Lua check is skipped with a note.
 - **The checks do not depend on secrecy.** Everything is public, including this code. Files are judged by their
   content, not only their names; nothing from a submission is ever run (Lua files are only parsed, pictures are
   decoded and saved again, never copied).
-- **Every upload and every update is reviewed by a person** before it is published. The bot cannot merge, cannot
-  push to `main` and cannot publish: it only pushes `submission/*` and `page-edit/*` branches and draft releases.
-  Publishing happens only after a maintainer merges.
+- **Nobody reviews uploads by hand** (`site.json` `auto_approve`). What makes publishing safe is the checks above,
+  which refuse every file they cannot check completely, and who may upload: GitHub accounts older than 30 days, at
+  most 5 issues a day each, updates only from a mod's owner. The bot merges only its own pull requests, and only after
+  every check passed; it pushes only `submission/*` and `page-edit/*` branches and draft releases, and Publish checks
+  each zip against its entry again. Maintainers can still remove any mod.
 - **A published version never changes.** Its zip's sha256 is in the entry (and in `index.json`); `publish.py`
   publishes a draft only when its zip matches it, and the game can check it after downloading.
 - **The game's Lua sandbox is the main protection**: mods run in their own environments with no file access outside
@@ -203,12 +217,11 @@ python tools/submission.py --local-zip SomeMod.zip --owner LOGIN --no-github --r
 3. **Issues → Labels**: create `submission` and `page-edit` (the forms add them; the workflows only act on issues
    that have them).
 4. **Settings → Actions → General → Workflow permissions**: *Read and write permissions*, and tick *Allow GitHub
-   Actions to create and approve pull requests* (GitHub has one box for both: the bot needs it to open the review
-   pull requests; the workflows never approve anything, and an approval by the bot would not count, see 5).
+   Actions to create and approve pull requests* (the bot opens and merges its pull requests; it never approves one).
 5. **Protect `main`** (Settings → Rules → Rulesets → New branch ruleset, target the default branch, active):
-   *Restrict deletions*, *Block force pushes*, *Require a pull request before merging* with 1 required approval and
-   *Require review from Code Owners* (`.github/CODEOWNERS` names you). Put only yourself (the *Repository admin*
-   role) in the bypass list, so that you can merge and push fixes; the bot can then never write to `main`.
+   *Restrict deletions*, *Block force pushes*, *Require a pull request before merging* with **0** required approvals
+   (with `auto_approve` on; set 1 and *Require review from Code Owners*, with a `.github/CODEOWNERS` naming you, to
+   review every upload by hand instead). Put only yourself (the *Repository admin* role) in the bypass list.
    Optionally tick *Automatically delete head branches* in Settings → General.
 6. **The three example mods** in `mods/` point at releases that do not exist yet. Upload their zips (made by the same
    pipeline; they are not in the repo) as releases, then run the *Site* workflow (Actions → Site → Run workflow):
@@ -224,10 +237,9 @@ python tools/submission.py --local-zip SomeMod.zip --owner LOGIN --no-github --r
    `giscus` block of `site.json` (`repo`, `repo_id`, `category`, `category_id`). Comments then show on every mod's page
    (they load giscus's script from giscus.app; nothing else on the site loads anything from elsewhere).
 
-### Reviewing
+### Reviewing by hand (only with `auto_approve` off, or a pull request the bot could not merge)
 
-- **Where you hear about it**: every review pull request asks the code owner for a review, so it shows in your GitHub
-  notifications and at https://github.com/pulls/review-requested (watch the repo for the issues as well).
+- **Where you hear about it**: watch the repo, or list the open pull requests.
 - **What to look at**: the pull request's text. The page preview (is the description fine, are the screenshots
   real screenshots of the mod?), the checks (all ticked; notes are worth reading), the files (unusual types, replaced
   game files, the Lua files: the pull request links the draft release, where you download the zip to read them)

@@ -299,7 +299,7 @@ def index_page(site, mods):
 </form>
 <div class="side-card">
 <p class="label">Made a mod?</p>
-<p>Drop the zip into a short form: the site checks it and it goes up after a quick review.</p>
+<p>Drop the zip into a short form: the site checks it and publishes it within minutes.</p>
 <a class="btn btn-primary btn-small btn-block" href="submit/">{I_PLUS}Submit a mod</a>
 <a class="side-link" href="{esc(site['docs_url'])}">{I_BOOK}Learn to make mods</a>
 </div>
@@ -460,10 +460,11 @@ def submit_page(site):
     faq = [
         ("Do I need a GitHub account?", "Yes, a free one: the form is a GitHub issue. Players do not need one to "
          "download."),
-        ("How long does a review take?", "The automatic checks answer within minutes; the review by a maintainer "
-         "usually within a few days."),
-        ("Which files can a mod have?", "Lua scripts and data files: JSON, text, pictures, sounds, models and the "
-         "game's own formats. No programs, no native code, no archives inside the zip, none of the game's own files."),
+        ("How long until it is up?", "Minutes: the automatic checks answer in the issue, and a mod that passes every "
+         "check is published right away. GitHub accounts newer than 30 days wait until they are 30 days old."),
+        ("Which files can a mod have?", "Lua scripts, JSON and text, pictures (PNG, JPG, TGA), sounds (WAV), models "
+         "(3DN, glTF, Blender), animations (ANI) and CAT files, each checked the way the game reads it. No programs, "
+         "no native code, no archives inside the zip, none of the game's own files."),
         ("Can I update my mod later?", "Yes: send the new zip with the same form. Only you (or a maintainer) can "
          "update it, and older versions stay downloadable."),
         ("Can a mod be removed?", "Yes, when its author asks or when it breaks the rules."),
@@ -489,8 +490,8 @@ GitHub account, and a few minutes.</p>
 direct https link (up to 100 MB). Add screenshots, a description, tags and a license.</p></div></li>
 <li><b>02</b><div><strong>Automatic checks</strong><p>Within minutes the site checks the zip and answers with a
 checklist. Fix what it finds and edit the issue: saving runs the checks again.</p></div></li>
-<li><b>03</b><div><strong>Review and publish</strong><p>A maintainer looks at it. Approved, it goes up and you get a
-comment with the link to its page.</p></div></li>
+<li><b>03</b><div><strong>Published</strong><p>Every check passed? It goes up right away, and you get a comment
+with the link to its page.</p></div></li>
 </ol>
 <h2>What you need</h2>
 <ul class="needs">{need_html}</ul>

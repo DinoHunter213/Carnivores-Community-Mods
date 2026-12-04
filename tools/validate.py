@@ -33,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
+import formats  # noqa: E402
 
 # ---- limits ----
 MAX_DOWNLOAD = 100 * 1024 * 1024  # the zip itself (a link); attachments GitHub takes are 25 MB at most
@@ -82,17 +83,17 @@ SIGNATURES = [
     (b"MZ", "a Windows program or library"),
 ]
 
-# What a mod is expected to hold: the game's file types (docs/modding/formats.md and files.md), Lua and JSON, text,
-# pictures, sounds and glTF models. Anything else is allowed but listed for the reviewer to look at.
-KNOWN_TYPES = {
-    ".lua", ".json", ".txt", ".md", ".csv",
-    ".png", ".jpg", ".jpeg", ".tga", ".bmp", ".dds",
-    ".wav", ".ogg", ".mp3",
-    ".glb", ".gltf", ".bin",  # .bin only next to a .gltf
-    ".cat", ".3dn", ".ani", ".pkm", ".crt", ".crthd", ".crtlm", ".man", ".rst", ".cfg", ".fnt", ".fnthd",
-    ".tag", ".vsh", ".fsh", ".raw", ".html", ".css",
-    ".car", ".3df", ".map", ".rsc",  # the older Carnivores formats
+# What the site publishes: the file types it can check completely (tools/formats.py reads the game's own formats the
+# way the game does), scripts and text. Nobody reviews an upload before it goes out, so every other type is refused.
+CHECKED_TYPES = {
+    ".cat": lambda data: formats.check_cat(data)[0], ".3dn": lambda data: formats.check_3dn(data)[0],
+    ".ani": lambda data: formats.check_ani(data)[0], ".tga": formats.check_tga,
+    ".png": lambda data: formats.check_picture(data, "PNG"), ".jpg": lambda data: formats.check_picture(data, "JPEG"),
+    ".jpeg": lambda data: formats.check_picture(data, "JPEG"), ".wav": formats.check_wav, ".glb": formats.check_glb,
+    ".blend": formats.check_blend,
 }
+TEXT_TYPES = {".lua", ".json", ".gltf", ".txt", ".md", ".vsh", ".fsh"}  # UTF-8 text (Lua parsed, JSON read)
+KNOWN_TYPES = set(CHECKED_TYPES) | TEXT_TYPES | {".bin"}  # .bin only next to a .gltf
 
 # Dropped when repacking: what operating systems and git leave in folders.
 JUNK_FOLDERS = {"__MACOSX", ".git"}
@@ -522,13 +523,13 @@ def _validate(report, archive, packed_size, site, have_description, luac):
     report.root = root
     report.left_out = sorted(p for p in members if not p.startswith(root))
 
-    # read every file of the mod: size, sha256, first bytes; keep mod.json and the Lua files
+    # read every file of the mod: size, sha256, first bytes; keep the ones whose contents are checked
     total, kept = 0, {}
     try:
         for path in sorted(p for p in members if p.startswith(root)):
             info = members[path]
             rel = path[len(root):]
-            keep = rel == "mod.json" or rel.lower().endswith(".lua")
+            keep = posixpath.splitext(rel)[1].lower() in CHECKED_TYPES.keys() | TEXT_TYPES
             digest, size, head, blocks = hashlib.sha256(), 0, b"", []
             with archive.open(info) as f:
                 while True:
@@ -631,18 +632,26 @@ def _validate(report, archive, packed_size, site, have_description, luac):
     else:
         report.add("fail" if copies else "ok", "No original game files", copies or ["None of the games' files."])
 
-    # notes for the reviewer
+    # only what can be checked, and every file the game reads within the game's limits
     gltf_dirs = {posixpath.dirname(f.path) for f in report.files if f.ext == ".gltf"}
     report.unusual = [f.path for f in report.files if f.path not in refused_paths and (
         f.ext not in KNOWN_TYPES or (f.ext == ".bin" and posixpath.dirname(f.path) not in gltf_dirs))]
+    if report.unusual:
+        shown = ", ".join(code(p) for p in report.unusual[:8]) + (" ..." if len(report.unusual) > 8 else "")
+        report.add("fail", "Only file types the site can check", [
+            f"{common.plural(len(report.unusual), 'file')} of a type the site cannot check: {shown}. Uploads go "
+            "out without a person looking at them, so the site takes only scripts (.lua), text (.json, .txt, .md, "
+            ".gltf, .vsh, .fsh), pictures (.png, .jpg, .tga), sounds (.wav), models (.3dn, .glb, .gltf with its .bin, "
+            ".blend), animations (.ani) and .cat files. Remove the others and zip the mod again."])
+    else:
+        report.add("ok", "Only file types the site can check", ["Every file is of a type the site checks."])
+    broken, notes = _check_contents(report.files, kept)
+    report.add("fail" if broken else ("warn" if notes else "ok"), "Game files are safe to load",
+               broken + notes or ["Every model, animation, picture and sound is within the game's limits."])
     if report.replaced:
         shown = ", ".join(code(p) for p, _ in report.replaced[:8]) + (" ..." if len(report.replaced) > 8 else "")
         report.add("note", "Replaces game files", [f"Own files with a game file's name (in the game they replace "
                                                    f"it): {shown}"])
-    if report.unusual:
-        shown = ", ".join(code(p) for p in report.unusual[:8]) + (" ..." if len(report.unusual) > 8 else "")
-        report.add("note", "Unusual files", [f"{common.plural(len(report.unusual), 'file')} of types the game does not read: {shown}. "
-                                             "Allowed; the reviewer looks at them."])
 
     # the game version it needs
     if report.api and str(report.api) in site["api_versions"]:
@@ -652,6 +661,47 @@ def _validate(report, archive, packed_size, site, have_description, luac):
             if exts & needs and common.game_version_key(at) > common.game_version_key(version):
                 version, reason = at, what
         report.min_game_version, report.min_game_reason = version, reason
+
+
+def _check_contents(files, kept):
+    """(problems, notes): every file of a type the game reads, checked the way the game reads it (tools/formats.py),
+    and every animation against its model when both are in the mod."""
+    problems, notes = [], []
+    by_name = {posixpath.basename(f.path).lower(): f for f in files}
+    for f in files:
+        data = kept.get(f.path)
+        if data is None:
+            continue
+        check = CHECKED_TYPES.get(f.ext)
+        found = check(data) if check else []
+        if f.ext in TEXT_TYPES:
+            try:
+                text = data.decode("utf-8")
+                if f.ext in (".json", ".gltf"):
+                    common.loads_lenient(text)  # comments and trailing commas: the game reads them
+            except (UnicodeDecodeError, ValueError):
+                found = ["it is not UTF-8 text" if f.ext not in (".json", ".gltf") else "it is not valid JSON"]
+        problems += [f"{code(f.path)}: {p}. Fix it in your tool and zip the mod again." for p in found[:3]]
+    for f in files:
+        if f.ext != ".cat" or f.path not in kept:
+            continue
+        _, info = formats.check_cat(kept[f.path])
+        model = (info["model"] or "").lower()
+        model_file = by_name.get(model)
+        points = formats.check_3dn(kept[model_file.path])[1] if model_file and model_file.path in kept else None
+        for name in info["animations"]:
+            ani = by_name.get(name.lower() + ".ani")
+            if not ani or ani.path not in kept:
+                continue
+            ani_points = formats.check_ani(kept[ani.path])[1]
+            if points is None:
+                if model_file is None and by_name.get(model[:-4] + ".glb") is not None:
+                    notes.append(f"{code(ani.path)} animates the glTF model {code(model[:-4] + '.glb')}: not compared.")
+                continue
+            if ani_points is not None and ani_points != points:
+                problems.append(f"{code(ani.path)} moves {ani_points} points, but its model {code(model_file.path)} "
+                                f"has {points}. Export the animation from the same model and zip the mod again.")
+    return problems, notes
 
 
 # ---- repacking ----

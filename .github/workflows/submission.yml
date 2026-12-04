@@ -1,8 +1,9 @@
-# Checks a submission or a page edit (an issue made with one of the forms) and turns it into a pull request.
+# Checks a submission or a page edit (an issue made with one of the forms) and turns it into a pull request; with
+# site.json "auto_approve" on, a pull request whose checks all passed is merged right away and Publish is started.
 # Runs on untrusted input with a write token, so: the issue's text never goes into a shell line (tools/submission.py
-# reads the event file itself), nothing from a submission is ever run (Lua files are only parsed), and the bot only
-# pushes submission/* and page-edit/* branches and draft releases. It cannot merge or publish: main is protected,
-# and publishing happens only in publish.yml after a maintainer merges.
+# reads the event file itself), nothing from a submission is ever run (Lua files are only parsed, game files are only
+# read by tools/formats.py), and the bot only pushes submission/* and page-edit/* branches and draft releases, and
+# merges only its own pull requests. Publishing happens in publish.yml, which checks the zip against the entry again.
 name: Check submission
 
 on:
@@ -12,7 +13,8 @@ on:
 permissions:
   contents: write        # push the submission branch, the draft release
   issues: write          # the comment with the checks
-  pull-requests: write   # open or update the review pull request
+  pull-requests: write   # open, update or merge the review pull request
+  actions: write         # start Publish after an automatic merge
 
 concurrency:
   group: submission-${{ github.event.issue.number }}

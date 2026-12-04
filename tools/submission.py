@@ -36,8 +36,10 @@ import os
 import re
 import subprocess
 import sys
+import time
 import traceback
-from datetime import datetime, timezone
+import urllib.parse
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -634,7 +636,89 @@ def run_event(event_path):
             drop_pr(gh, pr, f"Closed: the latest edit of #{issue['number']} did not pass the checks.")
     post_comment(gh, issue["number"], checks_comment(checks, result))
     print(checks_comment(checks, result))
+    if result.get("pr") and auto_approve(site):
+        approve(gh, site, issue["number"], result, base)
     return 0
+
+
+# ---- publishing without a review (site.json "auto_approve") ----
+
+def auto_approve(site):
+    return bool((site.get("auto_approve") or {}).get("enabled"))
+
+
+def account_checks(gh, site, login):
+    """Who uploads, when uploads go out without a person looking at them: a GitHub account old enough (throwaway
+    accounts made to spam or to plant something wait), and not too many uploads a day. Maintainers are not limited."""
+    rules = site.get("auto_approve") or {}
+    if not rules.get("enabled") or can_write(gh, login):
+        return []
+    checks, now = [], datetime.now(timezone.utc)
+    days = int(rules.get("min_account_age_days") or 0)
+    if days:
+        try:
+            created = datetime.fromisoformat(gh.request("GET", f"/users/{login}")["created_at"].replace("Z", "+00:00"))
+        except (common.GitHubError, KeyError, TypeError, ValueError):
+            created = None
+        if created is None:
+            checks.append(Check("fail", "The account is old enough", [
+                "GitHub did not answer about your account just now. Edit this issue later to run the checks again."]))
+        elif now < created + timedelta(days=days):
+            ready = created + timedelta(days=days)
+            checks.append(Check("fail", "The account is old enough", [
+                f"Uploads here go out without a person looking at them, so GitHub accounts newer than {days} days "
+                f"cannot submit yet. Edit this issue on or after {ready:%Y-%m-%d} (UTC) to run the checks again."]))
+        else:
+            checks.append(Check("ok", "The account is old enough", [f"Older than {days} days."]))
+    limit = int(rules.get("max_submissions_per_day") or 0)
+    if limit:
+        since = (now - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        query = urllib.parse.urlencode({"q": f"repo:{gh.repo} is:issue author:{login} created:>={since}", "per_page": 1})
+        try:
+            count = gh.request("GET", f"/search/issues?{query}")["total_count"]
+        except (common.GitHubError, KeyError, TypeError):
+            count = 0  # the search is only a brake on floods: it does not stop an upload when GitHub is slow
+        if count > limit:
+            checks.append(Check("fail", "Not too many uploads today", [
+                f"{count} issues from you in the last 24 hours; the limit is {limit}. Edit this issue tomorrow to run "
+                "the checks again."]))
+    return checks
+
+
+def approved_text(site, kind, mod_id):
+    page = f"{site['base_url']}mods/{mod_id}/"
+    if kind == "submission":
+        return (f"Approved: thank you! It is published on its page, {page}, in a few minutes (the release goes out "
+                "first, then the site is rebuilt).")
+    return f"Approved: the page {page} changes in a few minutes."
+
+
+def approve(gh, site, issue_number, result, base):
+    """Merges the pull request of an upload that passed every check, closes the issue and starts Publish. (A merge
+    made with the workflow's own token starts no workflow by itself; a dispatch does. Publish then rebuilds the site.)
+    When GitHub refuses the merge (main still asks for a review), the pull request simply waits for a maintainer."""
+    number = result["pr"]
+    pr = gh.api("GET", f"/pulls/{number}")
+    for _ in range(10):  # GitHub works out whether it can be merged a moment after the push
+        if pr.get("mergeable") is not None:
+            break
+        time.sleep(3)
+        pr = gh.api("GET", f"/pulls/{number}")
+    try:
+        gh.api("PUT", f"/pulls/{number}/merge", {"merge_method": "merge"})
+    except common.GitHubError as e:
+        print(f"::warning::#{number} was not merged automatically: {e}")
+        gh.api("POST", f"/issues/{issue_number}/comments", {"body": (
+            f"The checks passed, but it could not be published automatically just now: it waits in #{number}.")})
+        return False
+    gh.api("POST", f"/issues/{issue_number}/comments", {"body": approved_text(site, result["kind"], result["id"])})
+    gh.api("PATCH", f"/issues/{issue_number}", {"state": "closed", "state_reason": "completed"})
+    try:
+        gh.api("DELETE", f"/git/refs/heads/{pr['head']['ref']}")
+    except common.GitHubError:
+        pass  # already gone (the repo setting deletes merged branches)
+    gh.api("POST", "/actions/workflows/publish.yml/dispatches", {"ref": base})
+    return True
 
 
 def our_prs(gh, issue_number, mod_id):
@@ -670,11 +754,12 @@ def handle_submission(gh, site, issue, base):
     v, problems, notes = read_form(form, site)
     checks = [Check("fail" if problems else ("warn" if notes else "ok"), "The form is filled in",
                     problems + notes or ["All fields read."])]
+    checks += account_checks(gh, site, uploader)
 
     def give_up():
         return checks, {}
 
-    if not v["file"]:
+    if not v["file"] or any(c.status == "fail" for c in checks[1:]):
         return give_up()
     try:
         data = common.download(v["file"], validate.MAX_DOWNLOAD)
@@ -766,7 +851,7 @@ def handle_submission(gh, site, issue, base):
     title = f"{verb} {report.name} {report.version}"
     mine, _ = our_prs(gh, number, report.mod_id)
     pr = open_or_update_pr(gh, number, mine, branch, title, review_body("submission", ctx), base)
-    return checks, {"pr": pr}
+    return checks, {"pr": pr, "kind": "submission", "id": report.mod_id}
 
 
 def handle_page_edit(gh, site, issue, base):
@@ -835,7 +920,7 @@ def handle_page_edit(gh, site, issue, base):
     mine, _ = our_prs(gh, number, mod_id)
     pr = open_or_update_pr(gh, number, mine, branch, f"Edit the page of {entry['name']}",
                            review_body("page-edit", ctx), base)
-    return checks, {"pr": pr}
+    return checks, {"pr": pr, "kind": "page-edit", "id": mod_id}
 
 
 # ---- local mode ----

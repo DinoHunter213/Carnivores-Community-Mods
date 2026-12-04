@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
-from submission import BOT, delete_draft, marker  # noqa: E402
+from submission import BOT, approved_text, delete_draft, marker  # noqa: E402
 
 
 def main(argv=None):
@@ -32,12 +32,7 @@ def main(argv=None):
     gh = common.GitHub(site["repo"], os.environ["GITHUB_TOKEN"])
     issue, mod_id, tag = meta.get("issue"), meta.get("id"), meta.get("tag")
     if pr["merged"]:
-        page = f"{site['base_url']}mods/{mod_id}/"
-        if meta.get("kind") == "submission":
-            text = (f"Approved: thank you! It is published on its page, {page}, in a few minutes (the release goes "
-                    "out first, then the site is rebuilt).")
-        else:
-            text = f"Approved: the page {page} changes in a few minutes."
+        text = approved_text(site, meta.get("kind"), mod_id)
         reason = "completed"
     else:
         if tag:

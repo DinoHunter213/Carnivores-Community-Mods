@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write        # publish releases
+  actions: write         # rebuild the site after an automatic approval
 
 concurrency:
   group: publish
@@ -30,3 +31,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python tools/publish.py
+      # Started by the submission bot (an automatic approval): a run started with the workflow's own token does not
+      # start the site's build by itself, so ask for it. (After a maintainer's merge, the site follows on its own.)
+      - name: Rebuild the site
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"

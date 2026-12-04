@@ -6,6 +6,12 @@
   "featured": "extra_dinos",
   "docs_url": "https://dinohunter213.github.io/Carnivores-Modding-API/",
 
+  "auto_approve": {
+    "enabled": true,
+    "min_account_age_days": 30,
+    "max_submissions_per_day": 5
+  },
+
   "games": {
     "dinohunter": "Dinosaur Hunter",
     "iceage": "Ice Age"
@@ -16,9 +22,10 @@
     "2": "2.1.0",
     "3": "2.2.0",
     "4": "2.3.0",
-    "5": "2.5.0"
+    "5": "2.5.0",
+    "6": "2.6.0"
   },
-  "game_versions": ["2.0.1", "2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.5.0"],
+  "game_versions": ["2.0.1", "2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0"],
 
   "tags": {
     "creatures": "Creatures",
