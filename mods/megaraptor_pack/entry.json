@@ -1,0 +1,47 @@
+{
+  "id": "megaraptor_pack",
+  "name": "Megaraptor Pack",
+  "author": "Mr.Gasso",
+  "owner": "alienlizard58-creator",
+  "games": [
+    "dinohunter"
+  ],
+  "summary": "A model edit of the Velociraptor Model by me(Gasso) and animated by my friend",
+  "description": "Megaraptor  A large theropod native to the Central Sector of FMM UV 32. Megaraptor is a formidable nocturnal predator that hunts in packs, using the cover of darkness to pursue its prey. Its dark green coloration helps it blend into its surroundings, making it a dangerous hunter after sunset.",
+  "tags": [
+    "creatures"
+  ],
+  "license": "CC-BY-4.0",
+  "homepage": "https://dinohunter213.github.io/Carnivores-Community-Mods/?tag=creatures",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 682,
+      "height": 424
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-04",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter"
+      ],
+      "description": "A huntable Megaraptor. Packs of them hunt together, and at night they stalk the hunter: creeping closer when you look away, freezing when you look at them, then striking all at once.",
+      "requires": [],
+      "optional": [],
+      "file": "megaraptor_pack.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/megaraptor_pack-v1.0.0/megaraptor_pack.zip",
+      "sha256": "50ec228d559e65f61c6185f1cdc1e50203149281d7a75c995245b7d9ffc34460",
+      "size": 1370798,
+      "files": 26,
+      "changes": "",
+      "issue": 3
+    }
+  ]
+}
