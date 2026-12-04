@@ -1,0 +1,46 @@
+{
+  "id": "ice-age-utahraptor",
+  "name": "Ice Age Utahraptor",
+  "author": "SchleimTime",
+  "owner": "SchleimTime119",
+  "games": [
+    "iceage"
+  ],
+  "summary": "It adds the Utahraptor to Carnivores: Ice Age.",
+  "description": "This mod adds the ferocious Utahraptor to Carnivores: Ice Age. It migrated to the colder regions, adapting to the new climate, do you have what it takes to take it down?",
+  "tags": [
+    "creatures"
+  ],
+  "license": "CC-BY-4.0",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 1280,
+      "height": 591
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-04",
+  "versions": [
+    {
+      "version": "1.1",
+      "date": "2026-12-04",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "iceage"
+      ],
+      "description": "This mod adds the Utahraptor from Carnivores: Dinosaur Hunter into Carnivores: Ice Age.",
+      "requires": [],
+      "optional": [],
+      "file": "ice-age-utahraptor.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/ice-age-utahraptor-v1.1/ice-age-utahraptor.zip",
+      "sha256": "01311f4da4f1426c0d8bb3558761917aa2d156f53625a7ba1daab1311f0101d2",
+      "size": 969297,
+      "files": 29,
+      "changes": ""
+    }
+  ]
+}
