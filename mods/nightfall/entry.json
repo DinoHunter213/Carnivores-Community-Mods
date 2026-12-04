@@ -1,0 +1,53 @@
+{
+  "id": "nightfall",
+  "name": "Nightfall",
+  "author": "DinoHunter213",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter"
+  ],
+  "summary": "A short horror hunt at night: switch on the radio beacons and survive until the pickup at dawn.",
+  "description": "A short horror mod for Dinosaur Hunter. One night, about 12 minutes long (you can set it from 2 to 20 minutes in the\nmod's settings). It's short, but it's one of the most impressive things made with the Mod API so far.\n\n**How it plays:** pick the map **Nightfall** in the hunt menu. You get dropped off alone in Manya Jungle at night, in\na storm. The survey team left four radio beacons around the landing zone: find them by their red light, switch them\nall on, and be back at the landing zone at dawn so the ship can pick you up. You're not alone out there.\n\n**What's in it:**\n\n- its own map (Manya Jungle at night) and a new creature with its own model, animations and AI\n- a flashlight that runs on a battery and charges while it's off\n- rain, fog and lightning that come and go during the night\n- the survey team's notes on the ground next to the beacons\n- its own sounds, a heartbeat when you're scared, and the hunter's thoughts on screen\n\n**Controls:** F flashlight, C crouch and hide, E switch on a beacon or read a note. On a phone the flashlight button is\nwhere the binoculars are, and USE only shows up when you're next to something.\n\nOnly the Nightfall map is changed: every other hunt plays like the normal game.\n\nMade by DinoHunter213. Needs game version 2.5.0 or newer.",
+  "tags": [
+    "game-modes",
+    "maps",
+    "creatures"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "file": "shot-2.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-04",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-04",
+      "api": 5,
+      "min_game_version": "2.5.0",
+      "games": [
+        "dinohunter"
+      ],
+      "description": "A short horror hunt: one night on the map Nightfall. Switch on the radio beacons and make it to the pickup at dawn.",
+      "requires": [],
+      "optional": [],
+      "file": "nightfall.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/nightfall-v1.0/nightfall.zip",
+      "sha256": "4c6b6b4e54344c0a381236c0a1b2fa442a979e8d794391d3f4c2cdf0776cbd6d",
+      "size": 8291982,
+      "files": 44,
+      "changes": ""
+    }
+  ]
+}
