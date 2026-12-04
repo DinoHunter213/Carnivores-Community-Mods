@@ -1,5 +1,7 @@
 # Carnivores Community Mods
 
+[![Mod downloads](https://img.shields.io/github/downloads/DinoHunter213/Carnivores-Community-Mods/total?label=mod%20downloads)](https://dinohunter213.github.io/Carnivores-Community-Mods/)
+
 A free community site for mods of **Carnivores: Dinosaur Hunter** and **Carnivores: Ice Age**, made with the
 [Mod API](https://dinohunter213.github.io/Carnivores-Modding-API/):
 **https://dinohunter213.github.io/Carnivores-Community-Mods/**
