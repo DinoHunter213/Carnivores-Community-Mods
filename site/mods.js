@@ -166,6 +166,7 @@
   var count = $("#count");
   var none = $("#none");
   var mods = [];
+  var loaded = false;
 
   function value(k) { return form.elements[k] ? form.elements[k].value : ""; }
 
@@ -180,6 +181,7 @@
   }
 
   function apply() {
+    if (!loaded) return;   // (the choices made before index.json came are applied when it comes)
     var words = value("q").toLowerCase().split(/\s+/).filter(Boolean);
     var game = value("game"), tag = value("tag"), ver = value("ver"), key = value("sort");
     var shown = mods.filter(function (m) {
@@ -239,11 +241,20 @@
       form.elements.sort.querySelector('option[value="downloads"]').remove();
     }
     new URLSearchParams(location.search).forEach(function (v, k) { restore(k, v); });
+    loaded = true;
     apply();
   }).catch(function () { /* no index.json (opened from disk): the full list stays */ });
 
   form.addEventListener("input", apply);
   form.addEventListener("change", apply);
+  // a field of the form placed elsewhere (the header's search, form="filters"): its events bubble up through the
+  // header, never through the form
+  Array.prototype.forEach.call(form.elements, function (field) {
+    if (!form.contains(field)) {
+      field.addEventListener("input", apply);
+      field.addEventListener("change", apply);
+    }
+  });
   form.addEventListener("submit", function (e) { e.preventDefault(); });
   $("#clear").addEventListener("click", function () {
     form.reset();
