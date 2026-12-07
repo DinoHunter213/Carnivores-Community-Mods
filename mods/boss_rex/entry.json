@@ -1,0 +1,48 @@
+{
+  "id": "boss_rex",
+  "name": "Boss Rex",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "creatures"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "2.0",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Press B in a hunt (on a phone: tap BOSS): a giant armoured T-Rex boss (Ice Age: a mammoth) with a health bar. The sky darkens while it lives; its bite hurts at first, but below half health it is enraged: faster, roaring, with helpers, and its bite kills.",
+      "requires": [],
+      "optional": [],
+      "file": "boss_rex.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/boss_rex-v2.0/boss_rex.zip",
+      "sha256": "a476e0cb2f541b2dd428736c7f33f0a6dfcc396132b66a5d3314809db5e295b4",
+      "size": 2532,
+      "files": 2,
+      "changes": ""
+    }
+  ]
+}

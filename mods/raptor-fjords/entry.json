@@ -1,0 +1,48 @@
+{
+  "id": "raptor-fjords",
+  "name": "Raptor Fjords",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "maps"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "1.1",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "A map variant with living packs and herds: the Vengar Fjords as Raptor Fjords, at dawn or night only, where raptor packs hold their valleys and hunt the Parasaurolophus herds at the water. In Ice Age: Dry Nodus Lake as the Wolf Fjords, with wolf packs and deer herds.",
+      "requires": [],
+      "optional": [],
+      "file": "raptor-fjords.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/raptor-fjords-v1.1/raptor-fjords.zip",
+      "sha256": "fac76a0e9e889860dd2ba0d66bc597f8aab0c9ff0dd2816145de74c138c85cff",
+      "size": 3027,
+      "files": 5,
+      "changes": ""
+    }
+  ]
+}

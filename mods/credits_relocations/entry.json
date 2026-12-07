@@ -1,0 +1,48 @@
+{
+  "id": "credits_relocations",
+  "name": "Credits & Relocations",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "gameplay"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Your account's credits set to any amount, relocations without the wait, and extra relocations, from the mod menu.",
+      "requires": [],
+      "optional": [],
+      "file": "credits_relocations.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/credits_relocations-v1.0/credits_relocations.zip",
+      "sha256": "f4434c4c372009dba3393f9006d9b071dc0076ab869120a86d0a695faecb5466",
+      "size": 2137,
+      "files": 2,
+      "changes": ""
+    }
+  ]
+}

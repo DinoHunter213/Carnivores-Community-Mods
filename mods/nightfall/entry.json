@@ -1,7 +1,7 @@
 {
   "id": "nightfall",
   "name": "Nightfall",
-  "author": "DinoHunter213",
+  "author": "Carnivores Mod API examples",
   "owner": "DinoHunter213",
   "games": [
     "dinohunter"
@@ -31,6 +31,24 @@
   "thumbnail": "thumb.jpg",
   "added": "2026-12-04",
   "versions": [
+    {
+      "version": "1.1",
+      "date": "2026-12-07",
+      "api": 4,
+      "min_game_version": "2.4.0",
+      "games": [
+        "dinohunter"
+      ],
+      "description": "A horror hunt: the Nightfall map is Manya Jungle at night, and something out there answers your calls. Survive till dawn.",
+      "requires": [],
+      "optional": [],
+      "file": "nightfall.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/nightfall-v1.1/nightfall.zip",
+      "sha256": "95a291db77b75ac0403495698e675222c1d3be477a66ec1e300e642415b5b8d3",
+      "size": 8292173,
+      "files": 44,
+      "changes": "Runs on the game from 2.4.0 on (Mod API 4); on 2.5.0 and newer it still uses the map's ambience and fixed loadout (API 5)."
+    },
     {
       "version": "1.0",
       "date": "2026-12-04",

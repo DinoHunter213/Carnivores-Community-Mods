@@ -1,0 +1,48 @@
+{
+  "id": "alpha-trex",
+  "name": "Alpha T-Rex",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "creatures"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "2.0",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "A new hunt species in each game: a bigger, tougher T-Rex in Dinosaur Hunter, an alpha sabertooth in Ice Age, each with its own name, card, price, score and tinted menu cell (the game's own model, animations, sounds and AI). A small script gives the alpha armour against body shots, a roar when it is wounded and a warning when it hunts you.",
+      "requires": [],
+      "optional": [],
+      "file": "alpha-trex.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/alpha-trex-v2.0/alpha-trex.zip",
+      "sha256": "11ed505acd19461738405c0ad09870ca636f7e9d2cd7e4316f0147823984254b",
+      "size": 2753,
+      "files": 4,
+      "changes": ""
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "clean_hud",
+  "name": "Clean HUD",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "hud"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "2.0",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "No MENU tab (Esc opens and closes the menu), an ammo counter of its own in the game's HUD font, a bigger compass, and H (HIDE HUD in the hunt's menu, a HUD button on a phone) hides the whole HUD for screenshots.",
+      "requires": [],
+      "optional": [],
+      "file": "clean_hud.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/clean_hud-v2.0/clean_hud.zip",
+      "sha256": "75d3f2b03390fd282ddc2185dd28ecf25528511f7dfc0927c64b22378ca854a0",
+      "size": 1661,
+      "files": 2,
+      "changes": ""
+    }
+  ]
+}

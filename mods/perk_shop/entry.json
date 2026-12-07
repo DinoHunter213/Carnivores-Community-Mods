@@ -1,0 +1,48 @@
+{
+  "id": "perk_shop",
+  "name": "Perk Shop",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "gameplay"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "2.0",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Earn points for kills and spend them in a shop in the game's style (PERKS in the main menu and the hunt's menu, P in a hunt, on a phone: tap PERKS): faster running, higher jumps, quicker healing, more health, harder-hitting weapons, more rounds, a second life. Points and perks are kept between sessions.",
+      "requires": [],
+      "optional": [],
+      "file": "perk_shop.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/perk_shop-v2.0/perk_shop.zip",
+      "sha256": "184e79cc2ad6e10113d6f46bcba676a0d8f6ba5b97566397a070d1cfee546641",
+      "size": 2639,
+      "files": 2,
+      "changes": ""
+    }
+  ]
+}

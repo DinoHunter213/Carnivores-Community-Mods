@@ -1,0 +1,48 @@
+{
+  "id": "pet_raptor",
+  "name": "Pet Raptor",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "creatures"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "2.0",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Press K (on a phone: tap PET) for a tame Utahraptor (Ice Age: a wolf) that follows you and stands by you when you stop. Your shots do not hurt it.",
+      "requires": [],
+      "optional": [],
+      "file": "pet_raptor.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/pet_raptor-v2.0/pet_raptor.zip",
+      "sha256": "30aeaf6cdde7ec5ff39c468f09dfe62a115c9c319a5cf0d8fab46618861c947e",
+      "size": 1677,
+      "files": 2,
+      "changes": ""
+    }
+  ]
+}

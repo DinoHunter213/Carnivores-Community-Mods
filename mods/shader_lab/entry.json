@@ -1,0 +1,49 @@
+{
+  "id": "shader_lab",
+  "name": "Shader Lab",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "graphics",
+    "tools"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "api": 4,
+      "min_game_version": "2.3.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Every shader effect of the shader API in one window (F8, LAB on a phone): 20 presets, a VHS button with the camcorder text, every world and screen value as a slider, the shader groups, and an editor that changes the game's GLSL while it runs.",
+      "requires": [],
+      "optional": [],
+      "file": "shader_lab.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/shader_lab-v1.0/shader_lab.zip",
+      "sha256": "d75d1e503fd92cb8d95dab6c9a9778b02c5114a491867edf80a5311f87d94ec2",
+      "size": 4368,
+      "files": 2,
+      "changes": ""
+    }
+  ]
+}

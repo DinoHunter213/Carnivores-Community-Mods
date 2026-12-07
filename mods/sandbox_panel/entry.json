@@ -1,0 +1,48 @@
+{
+  "id": "sandbox_panel",
+  "name": "Sandbox Panel",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "tools"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "F6 (or the Sandbox tab of the mod menu): edit the creature under the crosshair and its species, the weapon in hand, the hunter's speed, jump and gravity, the fog, sky and wind. Everything goes back to normal when the mod is switched off.",
+      "requires": [],
+      "optional": [],
+      "file": "sandbox_panel.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/sandbox_panel-v1.0/sandbox_panel.zip",
+      "sha256": "768b1cf472f51cd8dacd2879cd3f1f1f3cad27a120402e11af67a767b521322c",
+      "size": 2991,
+      "files": 2,
+      "changes": ""
+    }
+  ]
+}

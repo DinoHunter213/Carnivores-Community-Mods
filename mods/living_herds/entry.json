@@ -1,0 +1,48 @@
+{
+  "id": "living_herds",
+  "name": "Living Herds",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "creatures"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Herds and packs: Parasaurolophus herds near water at dawn that flee together, a Velociraptor pack with its own territory that hunts together (Ice Age: mammoth herds and a wolf pack).",
+      "requires": [],
+      "optional": [],
+      "file": "living_herds.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/living_herds-v1.0/living_herds.zip",
+      "sha256": "7541438d0f88dc1e8cfde7ac8f745a2c478b2ad75b3285b9220ab44b5becfbc2",
+      "size": 2105,
+      "files": 3,
+      "changes": ""
+    }
+  ]
+}
