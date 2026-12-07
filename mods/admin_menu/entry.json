@@ -1,0 +1,48 @@
+{
+  "id": "admin_menu",
+  "name": "Admin Menu",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "tools"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "2.0",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "A mod menu tab (F1): spawn any species, god mode, fights and more; a live creature table with tools for the selected creature (brain, mood, tame, armor, watch, drive); the species, weapon, weather, wind and hunter values; and the list of everything changed and by which mod. Switched off, everything goes back.",
+      "requires": [],
+      "optional": [],
+      "file": "admin_menu.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/admin_menu-v2.0/admin_menu.zip",
+      "sha256": "04abb64508569dd317d411f2c0b58d8acc72919840e95fac83bc080bbf14dfcb",
+      "size": 4644,
+      "files": 2,
+      "changes": ""
+    }
+  ]
+}

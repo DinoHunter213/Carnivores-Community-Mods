@@ -1,0 +1,48 @@
+{
+  "id": "storm-chaser",
+  "name": "Storm Chaser",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "weather"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "api": 4,
+      "min_game_version": "2.3.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "The hunt's weather changes by itself: clouds gather, a thunderstorm with rain and lightning rolls in over a minute and clears again, then fog (Ice Age: snow and a blizzard). F3 (phone: WEATHER) switches the weather, F4 (STRIKE) calls lightning ahead of you, F5 (AUTO) stops and restarts the changes. The map's own weather comes back when the mod is switched off.",
+      "requires": [],
+      "optional": [],
+      "file": "storm-chaser.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/storm-chaser-v1.0/storm-chaser.zip",
+      "sha256": "da66f458cfc7fc65e531eaf1d4dfdfd172a6870b078a46d6d7306bf048872dc8",
+      "size": 2099,
+      "files": 2,
+      "changes": ""
+    }
+  ]
+}

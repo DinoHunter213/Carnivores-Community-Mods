@@ -1,0 +1,49 @@
+{
+  "id": "flashlight_weather",
+  "name": "Flashlight & Weather",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "weather",
+    "graphics"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "api": 4,
+      "min_game_version": "2.3.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Nightfall's flashlight in every hunt: F (phone: the flashlight button) turns it on and off. And the hunt's weather from the mod menu's Weather tab: rain, thunderstorms, fog, clouds, snow and Nightfall's black rainy night, set to stay for your next hunts.",
+      "requires": [],
+      "optional": [],
+      "file": "flashlight_weather.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/flashlight_weather-v1.0/flashlight_weather.zip",
+      "sha256": "3d415ec7c23fe07561bbcf385b84838cd20cfa794bc0beb3096b5b4b3ccf1123",
+      "size": 19727,
+      "files": 7,
+      "changes": ""
+    }
+  ]
+}

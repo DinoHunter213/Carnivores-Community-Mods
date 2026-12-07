@@ -1,0 +1,48 @@
+{
+  "id": "elephant-gun",
+  "name": "Elephant Gun",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "weapons"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "2.0",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "A weapon variant for both games: a heavy two-shot rifle. It takes the rifle's slot in a hunt; its own .cat puts the double-barrel shotgun's blast on each game's own rifle model. Dinosaur Hunter sells a licence; in Ice Age its price counts against the credits when it is chosen for a hunt.",
+      "requires": [],
+      "optional": [],
+      "file": "elephant-gun.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/elephant-gun-v2.0/elephant-gun.zip",
+      "sha256": "941b62e57911e062ea4eb8154c020a91a27364197607cd17f8e96fdef420355c",
+      "size": 2134,
+      "files": 5,
+      "changes": ""
+    }
+  ]
+}

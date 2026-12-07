@@ -1,0 +1,47 @@
+{
+  "id": "ice-age-lodge",
+  "name": "Hunting Lodge (Ice Age)",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "creatures",
+    "equipment"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "iceage"
+      ],
+      "description": "A new animal and a new piece of equipment for Ice Age's hunt menu (a content pack: the Dire Wolf, the wolf's own model scaled up, and a fur cloak), and a LODGE button in the main menu that opens a page in the game's style: every animal of the hunt menu with its picture, price and score.",
+      "requires": [],
+      "optional": [],
+      "file": "ice-age-lodge.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/ice-age-lodge-v1.0/ice-age-lodge.zip",
+      "sha256": "10ea4c330c483bb254711517e5efb3a951210a8709dbf1555970874802b43864",
+      "size": 2477,
+      "files": 4,
+      "changes": ""
+    }
+  ]
+}

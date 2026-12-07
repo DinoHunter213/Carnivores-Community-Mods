@@ -1,0 +1,48 @@
+{
+  "id": "survival_waves",
+  "name": "Survival Waves",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "game-modes"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "1.1",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Waves of predators (raptors; wolves in Ice Age) that grow every round and hunt you as packs. Three lives, a results page, your best wave is saved.",
+      "requires": [],
+      "optional": [],
+      "file": "survival_waves.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/survival_waves-v1.1/survival_waves.zip",
+      "sha256": "c4e24771283e71b4f755cce28a1d9f513f6d3df3241a6ed0b6d8ef8e54cd86d0",
+      "size": 2521,
+      "files": 2,
+      "changes": ""
+    }
+  ]
+}

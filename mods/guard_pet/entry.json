@@ -1,0 +1,48 @@
+{
+  "id": "guard_pet",
+  "name": "Guard Pet",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "creatures"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Press K for a guard (a Utahraptor; Ice Age: a wolf) that follows you and fights predators coming for you; G sends it at the creature under the crosshair. Your shots do not hurt it; once it dies it is gone for the hunt.",
+      "requires": [],
+      "optional": [],
+      "file": "guard_pet.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/guard_pet-v1.0/guard_pet.zip",
+      "sha256": "b2e97983f82e905177a0f2596b89eaa1dbc7c86f06f746c7473095ec744c62c7",
+      "size": 2614,
+      "files": 2,
+      "changes": ""
+    }
+  ]
+}

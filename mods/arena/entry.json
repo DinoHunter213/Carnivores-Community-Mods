@@ -1,0 +1,48 @@
+{
+  "id": "arena",
+  "name": "Dino Arena",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "game-modes"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "1.1",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Team fights between dinosaurs (Ice Age: its animals): pens, countdown, team colours, one-on-one pairings, a shrinking ring, hazard strikes, kill cam, betting with your credits, auto tournaments, a results page and a species statistics table. Pure Lua: open it in the mod menu (F1) or press F7 in a hunt (phone: ARENA).",
+      "requires": [],
+      "optional": [],
+      "file": "arena.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/arena-v1.1/arena.zip",
+      "sha256": "23d1d3c63386f762ee12b22842d2c992a6b4c8f778a2709672b920f2ad99adea",
+      "size": 5679,
+      "files": 2,
+      "changes": ""
+    }
+  ]
+}

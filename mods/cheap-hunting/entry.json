@@ -1,0 +1,48 @@
+{
+  "id": "cheap-hunting",
+  "name": "Cheap Hunting",
+  "author": "Carnivores Mod API examples",
+  "owner": "DinoHunter213",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "",
+  "tags": [
+    "gameplay"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-07",
+  "versions": [
+    {
+      "version": "2.0",
+      "date": "2026-12-07",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "A rules override for both games: half prices for species, maps and weapons, better trophies, more animals per hunt, ten species per hunt and a better start. Dinosaur Hunter also gets a cheaper T-Rex, supplies and relocations; Ice Age a cheaper bear and yeti.",
+      "requires": [],
+      "optional": [],
+      "file": "cheap-hunting.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/cheap-hunting-v2.0/cheap-hunting.zip",
+      "sha256": "cfdc41a75e7fee885456b2d84d804e59353058b3c23e4e65cb3c571a56f9066e",
+      "size": 1633,
+      "files": 4,
+      "changes": ""
+    }
+  ]
+}
