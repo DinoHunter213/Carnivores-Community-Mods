@@ -1,0 +1,62 @@
+{
+  "id": "hand_grenade",
+  "name": "Hand Grenade Mod",
+  "author": "eelcogg",
+  "owner": "eelcogg",
+  "games": [
+    "dinohunter"
+  ],
+  "summary": "Tired of missing targets the size of a school bus? Try the hand grenade. Even the trees can fight back.",
+  "description": "**Looking to take down big game?** Tired of missing targets the size of a school bus? Boy, do we have a product for you!\n\nThe Hand Grenade is free in the extra weapon menu. It shares the pistol slot, so your double-barrel can still come along.\n\n- Custom first-person animations, a 3D explosion and separate throw, landing and blast sounds.\n- Bounces off scenery, sinks in water and occasionally comes back to see how you’re doing.\n- A complimentary 2.5 seconds to reconsider. The hunter can get caught in the blast too.\n- Press F1 to adjust how far animals hear the blast and which species flee.\n\nRequires Dinosaur Hunter HD PC port 2.7.0. Disable older Arc Grenade World versions before installing.\n\nOriginal work by eelcogg with AI assistance, licensed CC BY 4.0. Audio clips edited from [Grenade Sound Effect (NO Copyright) by The Audio Horizon SFX](https://www.youtube.com/watch?v=UYqNUo7GioU), used separately under the creator’s unrestricted royalty-free terms.",
+  "tags": [
+    "weapons"
+  ],
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/eelcogg/carnivores_handgrenade_mod",
+  "video": "https://github.com/eelcogg/carnivores_handgrenade_mod/blob/main/media/Field-Test.mp4",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "shot-2.jpg",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "shot-3.jpg",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "shot-4.jpg",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-15",
+  "versions": [
+    {
+      "version": "0.17.2",
+      "date": "2026-12-15",
+      "api": 7,
+      "min_game_version": "2.7.0",
+      "games": [
+        "dinohunter"
+      ],
+      "description": "Tired of missing targets the size of a school bus? Try a hand grenade. Includes custom animations, bouncing, positional audio and adjustable animal reactions.",
+      "requires": [],
+      "optional": [],
+      "file": "hand_grenade.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/hand_grenade-v0.17.2/hand_grenade.zip",
+      "sha256": "4d23ec3b4e9eba81fd56704d6869e7c81aa78cc673e3537f849e038784fa483c",
+      "size": 894307,
+      "files": 26,
+      "changes": "",
+      "issue": 13
+    }
+  ]
+}
