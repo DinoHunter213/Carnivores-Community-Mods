@@ -1,0 +1,62 @@
+{
+  "id": "m79",
+  "name": "M79 Grenade Launcher",
+  "author": "eelcogg",
+  "owner": "eelcogg",
+  "games": [
+    "dinohunter"
+  ],
+  "summary": "The Hand Grenade, minus the hand. A single-shot launcher with impact explosions and custom animations.",
+  "description": "From the people who brought you the Hand Grenade comes a revolutionary new invention that takes the hand out of the equation.\n\n- Free in the extra weapon menu; shares the rifle slot.\n- Custom first-person model, break-action reload animation, launch and reload sounds.\n- Grenades explode on first contact with dinosaurs, scenery, ground or water, with a 3D explosion and positional sound.\n- Watch your distance: the blast can catch the hunter too.\n- Press F1 to configure explosion hearing and animal reactions.\n\nRequires Carnivores: Dinosaur Hunter HD PC port 2.7.0 (Mod API 7).\n\nOriginal work by eelcogg with AI assistance, adapting the Hand Grenade Mod; original code, models, textures and animations under CC BY 4.0. Audio is separately credited and excluded from that license. Opening and reload sounds by Cthorthu (M79 Grenade Launcher - Reload Sound - Modders Resource); launch sound by Sabian Hibbs (xFromarge1), CC0; explosion audio by The Audio Horizon SFX. Full attribution and source links are included in CREDITS.txt.",
+  "tags": [
+    "weapons"
+  ],
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/eelcogg/carnivores_m79_mod",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 512,
+      "height": 288
+    },
+    {
+      "file": "shot-2.jpg",
+      "width": 512,
+      "height": 288
+    },
+    {
+      "file": "shot-3.jpg",
+      "width": 512,
+      "height": 288
+    },
+    {
+      "file": "shot-4.jpg",
+      "width": 512,
+      "height": 288
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-16",
+  "versions": [
+    {
+      "version": "0.7.4",
+      "date": "2026-12-16",
+      "api": 7,
+      "min_game_version": "2.7.0",
+      "games": [
+        "dinohunter"
+      ],
+      "description": "One shot per reload. Explodes on contact. Shares the rifle slot.",
+      "requires": [],
+      "optional": [],
+      "file": "m79.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/m79-v0.7.4/m79.zip",
+      "sha256": "d4a3670919321456a106c11a0ab52aa5bc99de1c2b46a497b9d1816fd5efe628",
+      "size": 1626573,
+      "files": 25,
+      "changes": "",
+      "issue": 16
+    }
+  ]
+}
