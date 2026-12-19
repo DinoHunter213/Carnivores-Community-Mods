@@ -1,0 +1,48 @@
+{
+  "id": "airstrike",
+  "name": "Airstrike Remote",
+  "author": "carnivore terminator",
+  "owner": "mobile5as",
+  "games": [
+    "dinohunter"
+  ],
+  "summary": "",
+  "description": "Tired of dinosaur creeping up to you? Or you feel unprotected introducing carnivore terminator's modern solution, the airstrike remote gives you acces to multiple airstrikes and even point out the target to you",
+  "tags": [
+    "weapons",
+    "equipment"
+  ],
+  "license": "CC0-1.0",
+  "homepage": "",
+  "video": "https://youtu.be/ht-35WDK3fY?si=NUCgi7xG_j_m7Jdg",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 1280,
+      "height": 764
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-19",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "api": 7,
+      "min_game_version": "2.7.0",
+      "games": [
+        "dinohunter"
+      ],
+      "description": "Tired of dinosaur creeping up to you? Or you feel unprotected introducing carnivore terminator's modern solution, the airstrike remote gives you acces to multiple airstrikes and even point out the target to you.",
+      "requires": [],
+      "optional": [],
+      "file": "airstrike.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/airstrike-v1.0.0/airstrike.zip",
+      "sha256": "4a2ec4dd9c85e755015ac1a44bd3b5f5108313c276dc311213d1125d8a2d2274",
+      "size": 1371368,
+      "files": 25,
+      "changes": "",
+      "issue": 18
+    }
+  ]
+}
