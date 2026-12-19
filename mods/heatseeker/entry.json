@@ -1,0 +1,48 @@
+{
+  "id": "heatseeker",
+  "name": "Heatseeker Bazooka",
+  "author": "built from the M79 mod by eelcogg",
+  "owner": "mobile5as",
+  "games": [
+    "dinohunter"
+  ],
+  "summary": "Fully made by me ( carnivore terminator)",
+  "description": "Tired of having to aim but the dinosaur just runs away? Introducing heat seeker bazooka. This weapon tracks the dinosaur and kills it immediately yeah even if the dinosaur trys to run away the heatseeker bazookas missile will track it down and kill it",
+  "tags": [
+    "weapons",
+    "equipment"
+  ],
+  "license": "CC0-1.0",
+  "homepage": "",
+  "video": "https://youtu.be/vILMpnh_JtA?si=_QJ9PvrTK3fSY7cN",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 1280,
+      "height": 764
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-19",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "api": 7,
+      "min_game_version": "2.7.0",
+      "games": [
+        "dinohunter"
+      ],
+      "description": "Heat-vision bazooka: all dinosaurs glow red and orange, aim to lock on, fire and the missile kills the target. Shares the rifle slot.",
+      "requires": [],
+      "optional": [],
+      "file": "heatseeker.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/heatseeker-v1.0.0/heatseeker.zip",
+      "sha256": "0b7118f4f8944aecbf533c106a56619f3f1b90537f578bbd597d4888479b1e55",
+      "size": 625799,
+      "files": 42,
+      "changes": "",
+      "issue": 20
+    }
+  ]
+}
