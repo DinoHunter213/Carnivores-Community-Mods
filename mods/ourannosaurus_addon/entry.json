@@ -1,0 +1,69 @@
+{
+  "id": "ourannosaurus_addon",
+  "name": "Ouranosaurus addon",
+  "author": "nexus6483",
+  "owner": "sverxzvukovoi-svg",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "Credits: ornithomimid 1 (ouranosaurus Animator, Modeler)\nAddon: adding new huntable:ouranosaurus",
+  "tags": [
+    "creatures"
+  ],
+  "license": "CC-BY-4.0",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-2.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-3.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-4.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-5.jpg",
+      "width": 320,
+      "height": 180
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-19",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-19",
+      "api": 5,
+      "min_game_version": "2.5.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Credits ornithomimid 1 (ouranosaurus Animator, Modeler), nexus6483 recolor.",
+      "requires": [],
+      "optional": [],
+      "file": "ourannosaurus_addon.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/ourannosaurus_addon-v1.0/ourannosaurus_addon.zip",
+      "sha256": "a9813d9448718992c564eb4deb8f9fc2d790d4d3a03b382fed7080aaaeb661bd",
+      "size": 1206937,
+      "files": 24,
+      "changes": "",
+      "issue": 22
+    }
+  ]
+}
