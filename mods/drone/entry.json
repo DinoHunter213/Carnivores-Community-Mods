@@ -1,0 +1,47 @@
+{
+  "id": "drone",
+  "name": "Bomber Drone",
+  "author": "carnivore terminator",
+  "owner": "mobile5as",
+  "games": [
+    "dinohunter"
+  ],
+  "summary": "",
+  "description": "ever wanted to have fun but also neutralise dinosaurs?  introducing bomber drone by carnivore terminator modern hunter unit this weapon can fly above dinosaur and airstrike it. it drops 6 bombs per shot use it wisely",
+  "tags": [
+    "weapons"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "video": "https://youtu.be/NeOZxy4Cc9Q?si=uwENrQzaEbYFT0wh",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 1280,
+      "height": 754
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-20",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-20",
+      "api": 7,
+      "min_game_version": "2.7.0",
+      "games": [
+        "dinohunter"
+      ],
+      "description": "ever wanted to have fun but also neutralise dinosaurs?  introducing bomber drone by carnivore terminator modern hunter unit this weapon can fly above dinosaur and airstrike it. it drops 6 bombs per shot use it wisely",
+      "requires": [],
+      "optional": [],
+      "file": "drone.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/drone-v1.0.0/drone.zip",
+      "sha256": "be2728e86bbcb055a7bb717048e5465e5bcdc2f91c25f3d3d4fb604374fa96b4",
+      "size": 2754035,
+      "files": 33,
+      "changes": "",
+      "issue": 24
+    }
+  ]
+}
