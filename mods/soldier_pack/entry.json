@@ -1,0 +1,49 @@
+{
+  "id": "soldier_pack",
+  "name": "Millitary Squad",
+  "author": "carnivore terminator",
+  "owner": "mobile5as",
+  "games": [
+    "dinohunter"
+  ],
+  "summary": "Your very own millitary squad",
+  "description": "Every felt very unprotected? Meet millitary squad.. your own very task force provided by moder hunter studios. These trained millitary personnel are armed with usp.45 and a modified version of hk416 you can command them to attack but if the creatures always respawns...they will always track them down. You can customise them in mod options \nHunt modern. Don't hunt with bugs and sticks or dinosaur's or don't hunt in the ancient way. And no you can't resue my code or any models or any assets at all",
+  "tags": [
+    "weapons",
+    "equipment",
+    "creatures"
+  ],
+  "license": "other",
+  "homepage": "",
+  "video": "https://youtu.be/c3Un0Dggpk8?si=3JG4igA8TNLNV_mt",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 594,
+      "height": 485
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-22",
+  "versions": [
+    {
+      "version": "1.1",
+      "date": "2026-12-22",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter"
+      ],
+      "description": "Press K (or the SQUAD button on the screen) for a squad of 4 soldiers in multicam who follow you and CHARGE the predators coming for you, shooting as they run and firing in a shooting pose; G (the ATTACK button) sends them at the creature under the crosshair. Your shots do not hurt them; a soldier who dies is gone for the hunt. Their model, animations and sounds are custom.",
+      "requires": [],
+      "optional": [],
+      "file": "soldier_pack.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/soldier_pack-v1.1/soldier_pack.zip",
+      "sha256": "458bf4cb1748ab927e31a102b2425700d9e18e07e604df1ffa635164c32a7d63",
+      "size": 2358044,
+      "files": 31,
+      "changes": "",
+      "issue": 29
+    }
+  ]
+}
