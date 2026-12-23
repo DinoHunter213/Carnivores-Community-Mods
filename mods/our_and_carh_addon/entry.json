@@ -61,6 +61,26 @@
   "added": "2026-12-23",
   "versions": [
     {
+      "version": "2.5",
+      "date": "2026-12-23",
+      "api": 5,
+      "min_game_version": "2.5.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Credits ornithomimid 1 (ouranosaurus and carcharodontosaurus Animator, Modeler), nexus6483 recolor,Update:fixed Carcharodontosaurus mass",
+      "requires": [],
+      "optional": [],
+      "file": "our_and_carh_addon.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/our_and_carh_addon-v2.5/our_and_carh_addon.zip",
+      "sha256": "7459350a5b61f1b05ad16ae680633bc9dcdea27332b1896fd8ac2d96cf66a174",
+      "size": 5563306,
+      "files": 50,
+      "changes": "Fix carcharodontosaurus mass",
+      "issue": 36
+    },
+    {
       "version": "2.0",
       "date": "2026-12-23",
       "api": 5,
