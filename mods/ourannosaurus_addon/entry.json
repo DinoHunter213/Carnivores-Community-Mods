@@ -8,7 +8,7 @@
     "iceage"
   ],
   "summary": "",
-  "description": "Credits: ornithomimid 1 (ouranosaurus Animator, Modeler)\nAddon: adding new huntable:ouranosaurus",
+  "description": "Credits: ornithomimid 1 (ouranosaurus and  carcharodontosaurus Animator, Modeler)\nAddon: adding new huntable:ouranosaurus\nUpdate: adding new huntable:Carcharodontosaurus",
   "tags": [
     "creatures"
   ],
@@ -38,6 +38,21 @@
     },
     {
       "file": "shot-5.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-6.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-7.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-8.jpg",
       "width": 320,
       "height": 180
     }
