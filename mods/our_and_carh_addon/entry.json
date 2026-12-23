@@ -1,0 +1,84 @@
+{
+  "id": "our_and_carh_addon",
+  "name": "Ouranosaurus and Carcharodontosaurus addon",
+  "author": "nexus6483",
+  "owner": "sverxzvukovoi-svg",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "Credits: ornithomimid 1 (Ouranosaurus and  Carcharodontosaurus Animator, Modeler)\nAddon: adding new huntable:ouranosaurus and carcharodontosaurus",
+  "tags": [
+    "creatures"
+  ],
+  "license": "CC-BY-4.0",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-2.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-3.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-4.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-5.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-6.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-7.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-8.jpg",
+      "width": 320,
+      "height": 180
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-23",
+  "versions": [
+    {
+      "version": "2.0",
+      "date": "2026-12-23",
+      "api": 5,
+      "min_game_version": "2.5.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Credits ornithomimid 1 (ouranosaurus and carcharodontosaurus Animator, Modeler), nexus6483 recolor,Update:added carcharodontosaurus",
+      "requires": [],
+      "optional": [],
+      "file": "our_and_carh_addon.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/our_and_carh_addon-v2.0/our_and_carh_addon.zip",
+      "sha256": "249a6237a7fa07647bf197a24f2e33a66b273a402d66a59d5daf5e15734eb1b6",
+      "size": 5563300,
+      "files": 50,
+      "changes": "Added carcharodontosaurus",
+      "issue": 34
+    }
+  ]
+}
