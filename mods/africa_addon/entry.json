@@ -1,0 +1,74 @@
+{
+  "id": "africa_addon",
+  "name": "Africa addon",
+  "author": "nexus6483",
+  "owner": "sverxzvukovoi-svg",
+  "games": [
+    "dinohunter",
+    "iceage"
+  ],
+  "summary": "",
+  "description": "Credits: ornithomimid 1 (ouranosaurus and carcharodontosaurus Animator, Modeler), \n\nPoharex (kentrosaurus Modeler),ornithomimid 1 (Kentrosaurus Animator)\n\nAddon: adding new huntable:\nOuranosaurus (recolor), \n\nCarcharodontosaurus (recolor),\n\nKentrosaurus (recolor)\n\nUpdate: adding new huntable:Kentrosaurus",
+  "tags": [
+    "creatures"
+  ],
+  "license": "CC-BY-4.0",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-2.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-3.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-4.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-5.jpg",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "shot-6.jpg",
+      "width": 320,
+      "height": 180
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-24",
+  "versions": [
+    {
+      "version": "3",
+      "date": "2026-12-24",
+      "api": 5,
+      "min_game_version": "2.5.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Credits ornithomimid 1 (ouranosaurus and carcharodontosaurus Animator, Modeler),Poharex (kentrosaurus Modeler) ornithomimid 1 (Kentrosaurus Animator), nexus6483 recolor,Update:kentrosaurus",
+      "requires": [],
+      "optional": [],
+      "file": "africa_addon.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/africa_addon-v3/africa_addon.zip",
+      "sha256": "d0bc20214ed4c388e94381603e7876543cb9a0cdc43051649cd547139b5cd0fd",
+      "size": 7720207,
+      "files": 72,
+      "changes": "Kentrosaurus",
+      "issue": 38
+    }
+  ]
+}
