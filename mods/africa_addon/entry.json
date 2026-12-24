@@ -51,6 +51,26 @@
   "added": "2026-12-24",
   "versions": [
     {
+      "version": "3.5",
+      "date": "2026-12-24",
+      "api": 5,
+      "min_game_version": "2.5.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Credits ornithomimid 1 (ouranosaurus and carcharodontosaurus Animator, Modeler),Poharex (kentrosaurus Modeler) ornithomimid 1 (Kentrosaurus Animator), nexus6483 recolor,Update:kentrosaurus",
+      "requires": [],
+      "optional": [],
+      "file": "africa_addon.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/africa_addon-v3.5/africa_addon.zip",
+      "sha256": "8e252b62dde895d5f66db2a3fa773aa27cca7924ac7a6a3d921860cca8dadb2c",
+      "size": 7720213,
+      "files": 72,
+      "changes": "",
+      "issue": 40
+    },
+    {
       "version": "3",
       "date": "2026-12-24",
       "api": 5,
