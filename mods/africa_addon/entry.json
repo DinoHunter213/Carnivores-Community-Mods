@@ -51,6 +51,26 @@
   "added": "2026-12-24",
   "versions": [
     {
+      "version": "4.5",
+      "date": "2026-12-25",
+      "api": 5,
+      "min_game_version": "2.5.0",
+      "games": [
+        "dinohunter",
+        "iceage"
+      ],
+      "description": "Credits ornithomimid 1 (ouranosaurus and carcharodontosaurus Animator, Modeler),Poharex (kentrosaurus Modeler) ornithomimid 1 (Kentrosaurus Animator), nexus6483 recolor,Update:trophy pose for Kentrosaurus (2 pose)",
+      "requires": [],
+      "optional": [],
+      "file": "africa_addon.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/africa_addon-v4.5/africa_addon.zip",
+      "sha256": "2de0cb414e83e878da1c9dc05e9d610fa0714c9cdc01e89ab9984b1240b66b4d",
+      "size": 7707614,
+      "files": 75,
+      "changes": "Trophy pose (2) for Kentrosaurus",
+      "issue": 48
+    },
+    {
       "version": "4",
       "date": "2026-12-25",
       "api": 5,
