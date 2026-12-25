@@ -1,0 +1,47 @@
+{
+  "id": "doedicurus_santa_hat",
+  "name": "Doedicurus Christmas special",
+  "author": "Carnivore terminator",
+  "owner": "mobile5as",
+  "games": [
+    "iceage"
+  ],
+  "summary": "[Limited] next restock is in 25/12/2027 also do not re-upload it",
+  "description": "After 12 years this mod brings you the doedicurus santa hat Easter egg! This is a limited mod the next time its in stock is December 25th 2027",
+  "tags": [
+    "creatures"
+  ],
+  "license": "CC-BY-4.0",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 1280,
+      "height": 764
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2026-12-25",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-25",
+      "api": 5,
+      "min_game_version": "2.5.0",
+      "games": [
+        "iceage"
+      ],
+      "description": "After 12 years the doedicurus santa hat easter egg is finnaly hers .",
+      "requires": [],
+      "optional": [],
+      "file": "doedicurus_santa_hat.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/doedicurus_santa_hat-v1.0/doedicurus_santa_hat.zip",
+      "sha256": "9abbdd704f7ec011579988b308a8f7ad264a9ad912bb64354ead185820cdb877",
+      "size": 2202719,
+      "files": 14,
+      "changes": "",
+      "issue": 42
+    }
+  ]
+}
