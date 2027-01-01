@@ -1,0 +1,48 @@
+{
+  "id": "add-ons",
+  "name": "Virexodon and Friends",
+  "author": "you",
+  "owner": "aired647",
+  "games": [
+    "dinohunter"
+  ],
+  "summary": "This mod will be changed soon bc it uses Claude ai animations except for acrocanthosaurus calls it's a giganotosaurus roar",
+  "description": "Puts 4 ugly dinosaurs\nVirexodon \nDiablotitanus \nKryzoraptor \nAcrocanthosaurus \nUsable items\nMedkit \nEffects \nLacerated effect - kryzoraptor slash \nBleeding effect - diablotitanus thagomizer",
+  "tags": [
+    "equipment",
+    "creatures"
+  ],
+  "license": "CC0-1.0",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 1280,
+      "height": 562
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2027-01-01",
+  "versions": [
+    {
+      "version": "3.0",
+      "date": "2027-01-01",
+      "api": 4,
+      "min_game_version": "2.4.0",
+      "games": [
+        "dinohunter"
+      ],
+      "description": "Virexodon, Diablotitanus, Kryzoraptor, Acrocanthosaurus and a medkit.",
+      "requires": [],
+      "optional": [],
+      "file": "add-ons.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/add-ons-v3.0/add-ons.zip",
+      "sha256": "3ea17fa8a2f3f04a04ef9013623fbb7ccf0a59f17b52ae10a0ed5504f1dd89c9",
+      "size": 6205723,
+      "files": 97,
+      "changes": "No currently updating this is hard since it has a lot of bugs but I'll fix it somehow",
+      "issue": 59
+    }
+  ]
+}
