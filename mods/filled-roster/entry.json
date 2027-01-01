@@ -1,0 +1,57 @@
+{
+  "id": "filled-roster",
+  "name": "Filled Roster",
+  "author": "Combine",
+  "owner": "Combineboy",
+  "games": [
+    "dinohunter"
+  ],
+  "summary": "This mod brings back the beloved Triceratops, along with the unused Dilophosaurus!",
+  "description": "This mod brings back the beloved Triceratops from the original Carnivores, along with the unused Dilophosaurus that was previously left to rot in the files of the Carnivores mobile port! \n\nThe Triceratops behaves similarly to the Chasmosaurus, but it has better vision to make up for its weaker sense of smell. Now, you won't have to only play with one of the ceratopsians!\n\nThe Dilophosaurus can also now be hunted normally, without needing to spawn it manually through methods such as the console or Admin Panel. Additionally, it has recieved some new sound effects, and slightly altered behavior. Go ahead and try to hunt the Dilophosaurus right now!\n\n> Note: Read the \"Read Me.txt\" file for more information, including credits.",
+  "tags": [
+    "creatures"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/Combineboy/Filled_Roster",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 1280,
+      "height": 723
+    },
+    {
+      "file": "shot-2.jpg",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "shot-3.jpg",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2027-01-01",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2027-01-01",
+      "api": 6,
+      "min_game_version": "2.6.0",
+      "games": [
+        "dinohunter"
+      ],
+      "description": "Adds the beloved Triceratops from Carnivores 1, as well as the unused Dilophosaurus that was previously left to rot in the mobile port's files!",
+      "requires": [],
+      "optional": [],
+      "file": "filled-roster.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/filled-roster-v1.0/filled-roster.zip",
+      "sha256": "d0026555b8e823d71e9adb7458f8962ac6e6f0412ab0896827f5da9b1eacb25f",
+      "size": 1735929,
+      "files": 39,
+      "changes": "",
+      "issue": 61
+    }
+  ]
+}
