@@ -1,0 +1,47 @@
+{
+  "id": "fall_damage_beta",
+  "name": "Fall Damage (Beta)",
+  "author": "you",
+  "owner": "aired647",
+  "games": [
+    "dinohunter"
+  ],
+  "summary": "Ooooh someone fell of the cliff",
+  "description": "Listen carefully if don't watch your step... You DIE💀",
+  "tags": [
+    "gameplay"
+  ],
+  "license": "CC-BY-4.0",
+  "homepage": "",
+  "video": "",
+  "screenshots": [
+    {
+      "file": "shot-1.jpg",
+      "width": 1280,
+      "height": 560
+    }
+  ],
+  "thumbnail": "thumb.jpg",
+  "added": "2027-01-02",
+  "versions": [
+    {
+      "version": "0.2",
+      "date": "2027-01-02",
+      "api": 3,
+      "min_game_version": "2.2.0",
+      "games": [
+        "dinohunter"
+      ],
+      "description": "Falls hurt: grunt, fracture, broken bone or death.",
+      "requires": [],
+      "optional": [],
+      "file": "fall_damage_beta.zip",
+      "url": "https://github.com/DinoHunter213/Carnivores-Community-Mods/releases/download/fall_damage_beta-v0.2/fall_damage_beta.zip",
+      "sha256": "7faf3368526be4ad562f0ea193e6962e42ccd71a84ebb009953088e640d0e7c6",
+      "size": 1584,
+      "files": 2,
+      "changes": "Heavily under development stage if you die from a high place you go back to where you started the hunt thank me later",
+      "issue": 66
+    }
+  ]
+}
